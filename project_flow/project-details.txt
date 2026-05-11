@@ -1,0 +1,50 @@
+FR-01  User can add two numbers
+FR-02  User can subtract two numbers
+FR-03  User can multiply two numbers
+FR-04  User can divide two numbers (with division-by-zero protection)
+FR-05  User can compute modulus of two numbers
+FR-06  User can compute power (base ^ exponent)
+FR-07  User can compute square root (with negative number protection)
+FR-08  App shows a numbered menu on each loop
+FR-09  App accepts user input from keyboard
+FR-10  App validates all input (non-numeric rejection)
+FR-11  App runs in a continuous loop until Exit is chosen
+FR-12  App logs all operations to a log file
+FR-13  App stores calculation history in a JSON file (optional)
+
+
+
+NFR-01  Code is organized into packages (not one giant file)
+NFR-02  All operations have unit tests
+NFR-03  Errors are handled gracefully — app never crashes unexpectedly
+NFR-04  Code is readable and documented
+NFR-05  Project can be compiled to a binary for Linux, Windows, macOS
+NFR-06  Configuration is not hardcoded — lives in a config file
+
+Final Folder Structure
+
+calculator-cli/
+│
+├── cmd/
+│   └── calculator/
+│       └── main.go          ← Program entry. The only file with func main()
+│
+├── internal/
+│   ├── calculator/
+│   │   ├── operations.go    ← Add, Subtract, Multiply, Divide, Mod, Power, Sqrt
+│   │   └── operations_test.go ← Unit tests for every operation
+│   │
+│   ├── input/
+│   │   └── reader.go        ← Read numbers and menu choices from terminal
+│   │
+│   ├── ui/
+│   │   └── menu.go          ← Print menus, display results
+│   │
+│   └── logger/
+│       └── logger.go        ← Initialize and wrap the log package
+│
+├── configs/
+│   └── config.go            ← AppName, Version, LogFilePath constants
+│
+├── go.mod                   ← Module name + Go version (no external dependencies)
+└── README.md                ← Installation, usage, test instructions

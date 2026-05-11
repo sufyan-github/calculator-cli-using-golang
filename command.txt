@@ -1,0 +1,6 @@
+go build -o calculator cmd/calculator/main.go
+
+./calculator          # Linux / macOS
+calculator.exe        # Windows
+
+ls -lh calculator
